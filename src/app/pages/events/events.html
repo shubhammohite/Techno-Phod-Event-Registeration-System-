@@ -1,0 +1,199 @@
+<div class="container mt-4">
+
+  <div class="row g-4">
+
+    <!-- LEFT SIDE : LIST -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <i class="fa fa-list"></i> Competitions
+        </div>
+
+        <div class="card-body">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Dates</th>
+                <th>Status</th>
+                <th width="140">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let comp of competitions">
+                <td>
+                  <strong>{{ comp.title }}</strong><br>
+                  <small class="text-muted">{{ comp.description }}</small>
+                </td>
+                <td>
+                  {{ comp.startDate | date:'dd MMM yyyy' }}<br>
+                  <small class="text-muted">
+                    to {{ comp.endDate | date:'dd MMM yyyy' }}
+                  </small>
+                </td>
+                <td>
+                  <span
+                  class="badge text-dark"
+                  [ngClass]="{
+                    'bg-success':
+                      comp.status === 'Active' ||comp.status === 'active' ||
+                      comp.status === 'Ongoing' ||comp.status === 'ongoing' ||
+                      comp.status === 'Running' ||comp.status === 'running' ||
+                      comp.status === 'InProgress'|| comp.status === 'inProgress',
+
+                    'bg-warning':
+                      comp.status === 'Upcoming' || comp.status === 'upcoming'||
+                      comp.status === 'Planned'  || comp.status === 'planned' ||
+                      comp.status === 'Pending'  || comp.status === 'pending' ||
+                      comp.status === 'Open'     || comp.status === 'Open',
+
+                    'bg-secondary':
+                      comp.status === 'Completed' || comp.status === 'completed' ||
+                      comp.status === 'Closed'    || comp.status === 'closed' ,
+
+                    'bg-danger':
+                      comp.status === 'Cancelled' || comp.status === 'cancelled' ||
+                      comp.status === 'Inactive'  ||  comp.status === 'inactive',
+
+                    'bg-info':
+                      comp.status === 'Draft' || comp.status === 'draft' ||
+                      comp.status === 'New'   || comp.status === 'new' ,
+
+                    'bg-light':
+                      !comp.status ||
+                      comp.status === 'Unknown' || comp.status === 'unknown' ||
+                      comp.status === '{newStatus}' ||
+                      comp.status === 'string'
+                  }"
+                >
+                  {{ comp.status || 'Unknown' }}
+                </span>
+
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1" (click)="onEdit(comp)">
+                    <i class="fa fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="onDelete(comp)">
+                    <i class="fa fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <tr *ngIf="competitions.length === 0">
+                <td colspan="4" class="text-center text-muted">
+                  No competitions found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav *ngIf="totalPages > 1" class="mt-3">
+          <ul class="pagination justify-content-center">
+
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="goToPrevious()">
+                Previous
+              </button>
+            </li>
+
+            <li class="page-item disabled">
+              <span class="page-link">
+                Page {{ currentPage }} of {{ totalPages }}
+              </span>
+            </li>
+
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="goToNext()">
+                Next
+              </button>
+            </li>
+
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE : FORM -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+          <i class="fa fa-plus-circle"></i>
+          {{ isEditMode ? 'Edit Competition' : 'Create Competition' }}
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="competitionForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text"  class="form-control" formControlName="title">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea rows="3" class="form-control"
+                        formControlName="description"></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Start Date</label>
+              <input type="datetime-local"  class="form-control"
+                     formControlName="startDate">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">End Date</label>
+              <input type="datetime-local"  class="form-control"
+                     formControlName="endDate">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select  formControlName="status"  class="form-select">
+                <option value="">Select status</option>
+                <option value="New">New</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Active">Active</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Running">Running</option>
+                <option value="InProgress">In Progress</option>
+
+                <option value="Planned">Planned</option>
+                <option value="Pending">Pending</option>
+                <option value="Open">Open</option>
+
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Closed">Closed</option>
+
+                <option value="Inactive">Inactive</option>
+                <option value="Draft">Draft</option>
+
+                <option value="Unknown">Unknown</option>
+              </select>
+
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-success" type="submit">
+                <i class="fa fa-save"></i>
+                {{ isEditMode ? 'Update' : 'Create' }}
+              </button>
+
+              <button *ngIf="isEditMode"
+                      type="button"
+                      class="btn btn-secondary"
+                      (click)="resetForm()">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

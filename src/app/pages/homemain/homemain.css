@@ -1,0 +1,30 @@
+/* Horizontal Scroller */
+.competition-scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.competition-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.competition-scroll::-webkit-scrollbar-thumb {
+  background: #0d6efd;
+  border-radius: 10px;
+}
+
+/* Card Styling */
+.competition-card {
+  min-width: 280px;
+  max-width: 280px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.competition-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}

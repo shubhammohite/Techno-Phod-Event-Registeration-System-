@@ -1,0 +1,84 @@
+table td {
+  vertical-align: middle;
+}
+
+.card {
+  margin:50px !important;
+  border-radius: 12px;
+}
+
+.card-header {
+  font-weight: 600;
+}
+
+textarea {
+  resize: none;
+}
+.form-select option {
+  color: #000; /* text always black */
+}
+
+/* NEW / UPCOMING */
+.status-new {
+  background-color: #e3f2fd;
+}
+
+.status-upcoming {
+  background-color: #fff3cd;
+}
+
+/* ACTIVE STATES */
+.status-active {
+  background-color: #d1e7dd;
+}
+
+.status-ongoing {
+  background-color: #cff4fc;
+}
+
+.status-running {
+  background-color: #cfe2ff;
+}
+
+.status-inprogress {
+  background-color: #e2e3ff;
+}
+
+/* PLANNING STATES */
+.status-planned {
+  background-color: #fde2e4;
+}
+
+.status-pending {
+  background-color: #f8d7da;
+}
+
+.status-open {
+  background-color: #e7f1ff;
+}
+
+/* END STATES */
+.status-completed {
+  background-color: #d4edda;
+}
+
+.status-cancelled {
+  background-color: #f5c6cb;
+}
+
+.status-closed {
+  background-color: #e0e0e0;
+}
+
+/* OTHER */
+.status-inactive {
+  background-color: #ececec;
+}
+
+.status-draft {
+  background-color: #f1f3f5;
+}
+
+.status-unknown {
+  background-color: #f8f9fa;
+}

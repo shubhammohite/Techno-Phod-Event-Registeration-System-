@@ -1,0 +1,77 @@
+.welcome-card {
+  background: linear-gradient(135deg, #0d6efd, #6610f2);
+  color: white;
+  border-radius: 12px;
+}
+
+.dashboard-icon {
+  font-size: 50px;
+  opacity: 0.3;
+}
+
+.kpi-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+}
+
+.kpi-icon {
+  font-size: 30px;
+}
+
+.insight-card {
+  background-color: #f8f9fa;
+  border-left: 5px solid #ffc107;
+}
+.dashboard-container {
+  padding: 24px;
+}
+
+.dashboard-title {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.count {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+/* Color Variants */
+.users { border-left: 6px solid #3f51b5; }
+.competitions { border-left: 6px solid #009688; }
+.ongoing { border-left: 6px solid #ff9800; }
+.upcoming { border-left: 6px solid #2196f3; }
+.completed { border-left: 6px solid #4caf50; }
+.submissions { border-left: 6px solid #673ab7; }
+.approved { border-left: 6px solid #2e7d32; }
+.rejected { border-left: 6px solid #d32f2f; }
+.winners { border-left: 6px solid #fbc02d; }
